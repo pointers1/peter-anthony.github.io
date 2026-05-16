@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peter Anthony – ML Researcher & Explainable AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f1117;
+    --ink2: #3a3d47;
+    --ink3: #6b7080;
+    --surface: #f7f6f3;
+    --surface2: #eeecea;
+    --accent: #1a4fff;
+    --accent2: #0e2fa3;
+    --line: rgba(15,17,23,0.10);
+    --white: #ffffff;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(247,246,243,0.90);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 58px;
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px; letter-spacing: 0.01em; color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px; font-weight: 500; letter-spacing: 0.04em;
+    text-transform: uppercase; color: var(--ink3);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 4rem;
+    max-width: 1100px; margin: 0 auto;
+    padding: 7rem 2rem 6rem;
+    align-items: center;
+  }
+  .hero-eyebrow {
+    font-size: 12px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    line-height: 1.05; letter-spacing: -0.02em;
+    color: var(--ink); margin-bottom: 1.5rem;
+  }
+  .hero h1 em { font-style: italic; color: var(--ink3); }
+  .hero-desc {
+    font-size: 17px; color: var(--ink2);
+    max-width: 520px; line-height: 1.75;
+    margin-bottom: 2.25rem;
+  }
+  .hero-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 22px; border-radius: 6px;
+    font-size: 13px; font-weight: 500; letter-spacing: 0.03em;
+    text-decoration: none; transition: all 0.2s;
+    cursor: pointer; border: none;
+  }
+  .btn-primary {
+    background: var(--accent); color: #fff;
+  }
+  .btn-primary:hover { background: var(--accent2); }
+  .btn-outline {
+    background: transparent; color: var(--ink2);
+    border: 1px solid var(--line);
+  }
+  .btn-outline:hover { border-color: var(--ink2); color: var(--ink); }
+
+  .hero-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 2.25rem 2rem;
+    display: flex; flex-direction: column; gap: 1.25rem;
+  }
+  .avatar-ring {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: linear-gradient(135deg, #1a4fff 0%, #0e2fa3 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px; color: #fff; letter-spacing: -1px;
+  }
+  .hero-card-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px; color: var(--ink);
+  }
+  .hero-card-role { font-size: 13px; color: var(--ink3); margin-top: -10px; }
+  .card-divider { height: 1px; background: var(--line); }
+  .card-stat { display: flex; justify-content: space-between; align-items: center; }
+  .card-stat-label { font-size: 12px; color: var(--ink3); text-transform: uppercase; letter-spacing: 0.08em; }
+  .card-stat-value { font-size: 14px; font-weight: 500; color: var(--ink); }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.04em;
+    padding: 4px 10px; border-radius: 20px;
+    background: rgba(26,79,255,0.08); color: var(--accent2);
+  }
+
+  /* SECTIONS */
+  section { max-width: 1100px; margin: 0 auto; padding: 5rem 2rem; }
+  .section-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    line-height: 1.15; letter-spacing: -0.015em;
+    color: var(--ink); margin-bottom: 3rem;
+  }
+  .divider { border: none; border-top: 1px solid var(--line); max-width: 1100px; margin: 0 auto; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .about-text p { font-size: 16px; color: var(--ink2); line-height: 1.8; margin-bottom: 1.25rem; }
+  .about-text p:last-child { margin-bottom: 0; }
+  .about-sidebar { display: flex; flex-direction: column; gap: 1rem; }
+  .info-block {
+    background: var(--white); border: 1px solid var(--line);
+    border-radius: 12px; padding: 1.25rem 1.5rem;
+  }
+  .info-block-label { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink3); margin-bottom: 8px; }
+  .info-block-value { font-size: 14px; color: var(--ink); }
+  .info-block-value a { color: var(--accent); text-decoration: none; }
+  .info-block-value a:hover { text-decoration: underline; }
+
+  /* RESEARCH INTERESTS */
+  .interests-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  .interest-card {
+    background: var(--white); border: 1px solid var(--line);
+    border-radius: 12px; padding: 1.5rem;
+    transition: border-color 0.2s;
+  }
+  .interest-card:hover { border-color: rgba(26,79,255,0.3); }
+  .interest-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px; color: rgba(26,79,255,0.15);
+    line-height: 1; margin-bottom: 12px;
+  }
+  .interest-title { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: 6px; }
+  .interest-desc { font-size: 13px; color: var(--ink3); line-height: 1.65; }
+
+  /* EXPERIENCE */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 8px; bottom: 8px;
+    width: 1px; background: var(--line);
+  }
+  .timeline-item { position: relative; margin-bottom: 3rem; }
+  .timeline-dot {
+    position: absolute; left: -2rem; top: 6px;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--accent); border: 2px solid var(--surface);
+    transform: translateX(-4px);
+  }
+  .timeline-period { font-size: 12px; color: var(--ink3); letter-spacing: 0.04em; margin-bottom: 6px; }
+  .timeline-role { font-size: 17px; font-weight: 500; color: var(--ink); margin-bottom: 3px; }
+  .timeline-org { font-size: 14px; color: var(--accent); margin-bottom: 12px; }
+  .timeline-desc { font-size: 14px; color: var(--ink2); line-height: 1.7; }
+  .timeline-desc ul { padding-left: 1.25rem; margin-top: 6px; }
+  .timeline-desc li { margin-bottom: 4px; }
+
+  /* EDUCATION */
+  .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+  .edu-card {
+    background: var(--white); border: 1px solid var(--line);
+    border-radius: 12px; padding: 1.5rem;
+  }
+  .edu-degree { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+  .edu-school { font-size: 14px; color: var(--accent); margin-bottom: 4px; }
+  .edu-period { font-size: 12px; color: var(--ink3); margin-bottom: 10px; }
+  .edu-thesis { font-size: 13px; color: var(--ink2); font-style: italic; }
+
+  /* PUBLICATIONS */
+  .pub-filter { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  .filter-btn {
+    font-size: 12px; font-weight: 500; letter-spacing: 0.04em;
+    padding: 6px 16px; border-radius: 20px;
+    border: 1px solid var(--line);
+    background: transparent; color: var(--ink3);
+    cursor: pointer; transition: all 0.2s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--accent); color: #fff; border-color: var(--accent);
+  }
+  .pub-list { display: flex; flex-direction: column; gap: 1.25rem; }
+  .pub-item {
+    background: var(--white); border: 1px solid var(--line);
+    border-radius: 12px; padding: 1.5rem;
+    display: grid; grid-template-columns: auto 1fr;
+    gap: 1.25rem; align-items: start;
+  }
+  .pub-year-badge {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.06em;
+    background: var(--surface2); color: var(--ink3);
+    padding: 4px 10px; border-radius: 6px; white-space: nowrap;
+    text-align: center; margin-top: 3px;
+  }
+  .pub-type {
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    font-weight: 500; margin-bottom: 6px;
+  }
+  .pub-type.journal { color: #0e8040; }
+  .pub-type.conference { color: #954a00; }
+  .pub-type.workshop { color: #6b2a96; }
+  .pub-type.review { color: #c0392b; }
+  .pub-title { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: 6px; line-height: 1.4; }
+  .pub-authors { font-size: 13px; color: var(--ink3); margin-bottom: 4px; }
+  .pub-venue { font-size: 13px; color: var(--ink2); font-style: italic; margin-bottom: 8px; }
+  .pub-doi {
+    font-size: 12px; color: var(--accent);
+    text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+  }
+  .pub-doi:hover { text-decoration: underline; }
+
+  /* AWARDS */
+  .awards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .award-card {
+    background: var(--white); border: 1px solid var(--line);
+    border-radius: 12px; padding: 1.5rem;
+  }
+  .award-amount {
+    font-family: 'DM Serif Display', serif; font-size: 22px;
+    color: var(--accent); margin-bottom: 8px;
+  }
+  .award-name { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+  .award-source { font-size: 13px; color: var(--ink3); margin-bottom: 8px; }
+  .award-desc { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .skill-chip {
+    background: var(--white); border: 1px solid var(--line);
+    border-radius: 8px; padding: 12px 16px;
+    font-size: 14px; color: var(--ink2);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .skill-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-intro { font-size: 17px; color: var(--ink2); line-height: 1.75; margin-bottom: 2rem; }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 14px;
+    margin-bottom: 1.25rem;
+  }
+  .contact-icon {
+    width: 38px; height: 38px; border-radius: 8px;
+    background: rgba(26,79,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-icon svg { width: 18px; height: 18px; stroke: var(--accent); fill: none; stroke-width: 1.8; }
+  .contact-label { font-size: 11px; color: var(--ink3); text-transform: uppercase; letter-spacing: 0.08em; }
+  .contact-value { font-size: 14px; color: var(--ink); }
+  .contact-value a { color: var(--accent); text-decoration: none; }
+  .contact-value a:hover { text-decoration: underline; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 2rem;
+    text-align: center;
+    font-size: 13px; color: var(--ink3);
+  }
+
+  /* HIDDEN PUB ITEMS */
+  .pub-item[data-type].hidden { display: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-card { display: none; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    nav .nav-links { display: none; }
+    .pub-item { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Peter Anthony</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">PhD Researcher · Comenius University Bratislava</div>
+    <h1>Peter<br><em>Anthony</em></h1>
+    <p class="hero-desc">Machine Learning Researcher specialising in Explainable AI, interpretable models for cybersecurity, and neuro-symbolic learning. Based in Bratislava, Slovakia.</p>
+    <div class="hero-links">
+      <a href="#publications" class="btn btn-primary">View Publications</a>
+      <a href="mailto:pettony1@gmail.com" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <div class="avatar-ring">PA</div>
+      <div>
+        <div class="hero-card-name">Peter Anthony</div>
+        <div class="hero-card-role">PhD Candidate, Computer Science</div>
+      </div>
+    </div>
+    <div class="card-divider"></div>
+    <div class="card-stat">
+      <span class="card-stat-label">Institution</span>
+      <span class="card-stat-value">Comenius University</span>
+    </div>
+    <div class="card-stat">
+      <span class="card-stat-label">Location</span>
+      <span class="card-stat-value">Bratislava, Slovakia</span>
+    </div>
+    <div class="card-stat">
+      <span class="card-stat-label">Publications</span>
+      <span class="card-stat-value">11+ papers</span>
+    </div>
+    <div class="card-stat">
+      <span class="card-stat-label">PhD Expected</span>
+      <span class="card-stat-value">September 2026</span>
+    </div>
+    <div class="card-divider"></div>
+    <div class="tag-row">
+      <span class="tag">Explainable AI</span>
+      <span class="tag">Malware Detection</span>
+      <span class="tag">Neuro-symbolic</span>
+      <span class="tag">XAI</span>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">Background</div>
+  <h2 class="section-title">About Me</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I am a PhD researcher in Computer Science at the Faculty of Mathematics, Physics and Informatics, Comenius University Bratislava. My doctoral thesis focuses on <strong>Malware Detection Based on Explainable AI</strong>, supervised by Assoc. Prof. Martin Homola.</p>
+      <p>My research sits at the intersection of interpretable machine learning, cybersecurity, and neuro-symbolic AI. I design and evaluate explainable models — including Logic-Explained Networks (LEN) and rule-extraction methods — that make AI-driven security systems transparent and trustworthy.</p>
+      <p>I have conducted research visits at TU Wien (Austria) and the Siena Artificial Intelligence Lab (SAILAB), Italy, collaborating within the TAILOR European Network of Excellence on Trustworthy AI. Prior to my PhD, I completed an MSc in Computer Engineering at Firat University, Turkey, working on face anti-spoofing for recognition systems.</p>
+
+      <div style="margin-top:2rem;">
+        <div class="section-label" style="margin-bottom:1rem;">Research Interests</div>
+        <div class="interests-grid" style="margin-top:0;">
+          <div class="interest-card">
+            <div class="interest-num">01</div>
+            <div class="interest-title">Explainable AI & Interpretable ML</div>
+            <div class="interest-desc">Developing transparent decision-making frameworks for high-stakes systems including cybersecurity and biomedical applications.</div>
+          </div>
+          <div class="interest-card">
+            <div class="interest-num">02</div>
+            <div class="interest-title">Neuro-symbolic AI</div>
+            <div class="interest-desc">Combining deep learning with symbolic reasoning for logically grounded, human-interpretable model outputs.</div>
+          </div>
+          <div class="interest-card">
+            <div class="interest-num">03</div>
+            <div class="interest-title">Computational Security</div>
+            <div class="interest-desc">Applying ML and XAI to malware detection and analysis, with emphasis on faithfulness and robustness of explanations.</div>
+          </div>
+          <div class="interest-card">
+            <div class="interest-num">04</div>
+            <div class="interest-title">Statistical Modelling</div>
+            <div class="interest-desc">Statistical methods for high-dimensional and complex systems, including data analysis and predictive modelling.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="about-sidebar">
+      <div class="info-block">
+        <div class="info-block-label">Email</div>
+        <div class="info-block-value">
+          <a href="mailto:pettony1@gmail.com">pettony1@gmail.com</a><br>
+          <a href="mailto:peter.anthony@fmph.uniba.sk">peter.anthony@fmph.uniba.sk</a>
+        </div>
+      </div>
+      <div class="info-block">
+        <div class="info-block-label">Affiliation</div>
+        <div class="info-block-value">Department of Applied Informatics,<br>Faculty of Mathematics, Physics &amp; Informatics,<br>Comenius University, Bratislava, Slovakia</div>
+      </div>
+      <div class="info-block">
+        <div class="info-block-label">Technical Skills</div>
+        <div class="skills-grid" style="margin-top:8px;">
+          <div class="skill-chip"><span class="skill-dot"></span>Python</div>
+          <div class="skill-chip"><span class="skill-dot"></span>Machine Learning</div>
+          <div class="skill-chip"><span class="skill-dot"></span>Deep Learning</div>
+          <div class="skill-chip"><span class="skill-dot"></span>Explainable AI</div>
+          <div class="skill-chip"><span class="skill-dot"></span>Computer Vision</div>
+          <div class="skill-chip"><span class="skill-dot"></span>Knowledge Graphs</div>
+          <div class="skill-chip"><span class="skill-dot"></span>Data Visualisation</div>
+          <div class="skill-chip"><span class="skill-dot"></span>Medical Image Analysis</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Career</div>
+  <h2 class="section-title">Experience & Education</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;">
+
+    <div>
+      <h3 style="font-family:'DM Serif Display',serif;font-size:1.4rem;margin-bottom:2rem;color:var(--ink);">Work Experience</h3>
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-period">Feb 2025 – Feb 2026</div>
+          <div class="timeline-role">Research Assistant – Explainable Malware Analysis</div>
+          <div class="timeline-org">Comenius University Bratislava, Slovakia</div>
+          <div class="timeline-desc">Designed interpretable ML models for high-dimensional cybersecurity datasets. Integrated structured knowledge representations (MAEC, STIX) and evaluated explainability techniques (LIME, SHAP, LEMNA) for trustworthy AI systems.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-period">Feb 2025 – Aug 2025</div>
+          <div class="timeline-role">Visiting Researcher – XAI for Android Malware</div>
+          <div class="timeline-org">TU Wien – Privacy & Security Group, Austria</div>
+          <div class="timeline-desc">Developed explainable ML models for Android malware detection, combining deep learning with symbolic reasoning (Logic-Explained Networks). Awarded the Austria–Slovakia Action Scholarship (Aktion Österreich–Slowakei).</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-period">Nov 2023 – Feb 2024</div>
+          <div class="timeline-role">Visiting Researcher – XAI for Malware Detection</div>
+          <div class="timeline-org">SAILAB, University of Siena, Italy</div>
+          <div class="timeline-desc">Conducted research on intrinsically interpretable deep learning models for Windows malware detection under the TAILOR Collaboration Exchange Fund (EU Network of Excellence).</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-period">Nov 2022 – Present</div>
+          <div class="timeline-role">Teaching Assistant</div>
+          <div class="timeline-org">Comenius University Bratislava, Slovakia</div>
+          <div class="timeline-desc">Deliver lectures, tutorials, and practical exercises. Provide student support and prepare teaching materials across multiple courses.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-period">Jun 2021 – Nov 2021</div>
+          <div class="timeline-role">Intern – Machine Learning</div>
+          <div class="timeline-org">AI and Big Data Lab, Firat University, Turkey</div>
+          <div class="timeline-desc">Designed and evaluated deep/machine learning models for predictive systems; assisted in data collection, preprocessing, and annotation.</div>
+        </div>
+
+      </div>
+    </div>
+
+    <div>
+      <h3 style="font-family:'DM Serif Display',serif;font-size:1.4rem;margin-bottom:2rem;color:var(--ink);">Education</h3>
+      <div style="display:flex;flex-direction:column;gap:1.25rem;">
+        <div class="edu-card">
+          <div class="edu-degree">PhD, Computer Science</div>
+          <div class="edu-school">Comenius University Bratislava, Slovakia</div>
+          <div class="edu-period">Expected September 2026</div>
+          <div class="edu-thesis">Thesis: Malware Detection Based on Explainable AI<br>Supervisor: Assoc. Prof. Martin Homola</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-degree">MSc, Computer Engineering</div>
+          <div class="edu-school">Firat University, Elazig, Turkey</div>
+          <div class="edu-period">February 2022</div>
+          <div class="edu-thesis">Thesis: A Robust Active-based Face Spoof Detection for Face Recognition Systems<br>Supervisor: Assoc. Prof. Betul AY</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-degree">B.Tech (Hons), Computer Science — 2nd Class Upper</div>
+          <div class="edu-school">Modibbo Adama University of Technology, Yola, Nigeria</div>
+          <div class="edu-period">July 2014</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-degree">Diploma, Computer Science — Upper Credit</div>
+          <div class="edu-school">Federal University of Technology, Yola, Nigeria</div>
+          <div class="edu-period">January 2010</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="section-label">Research Output</div>
+  <h2 class="section-title">Publications</h2>
+
+  <div class="pub-filter">
+    <button class="filter-btn active" onclick="filterPubs('all', this)">All</button>
+    <button class="filter-btn" onclick="filterPubs('journal', this)">Journal Papers</button>
+    <button class="filter-btn" onclick="filterPubs('conference', this)">Conference Papers</button>
+    <button class="filter-btn" onclick="filterPubs('workshop', this)">Workshop / Abstracts</button>
+    <button class="filter-btn" onclick="filterPubs('review', this)">Under Review</button>
+  </div>
+
+  <div class="pub-list">
+
+    <!-- JOURNALS -->
+    <div class="pub-item" data-type="journal">
+      <div><div class="pub-year-badge">2026</div></div>
+      <div>
+        <div class="pub-type journal">Journal Paper</div>
+        <div class="pub-title">Novel cooling technique in double-layer microchannel heat sink with fins</div>
+        <div class="pub-authors">Godi, N. Y., Jatau, T., &amp; Anthony, P.</div>
+        <div class="pub-venue">Results in Engineering, 30, Article 110493</div>
+        <a class="pub-doi" href="https://doi.org/10.1016/j.rineng.2026.110493" target="_blank">↗ doi.org/10.1016/j.rineng.2026.110493</a>
+      </div>
+    </div>
+
+    <div class="pub-item" data-type="journal">
+      <div><div class="pub-year-badge">2022</div></div>
+      <div>
+        <div class="pub-type journal">Journal Paper</div>
+        <div class="pub-title">Active Face Spoof Detection Using Image Distortion Analysis</div>
+        <div class="pub-authors">Anthony, P. and Ay, B.</div>
+        <div class="pub-venue">Turkish Journal of Science and Technology, vol. 17, no. 2, pp. 435–450</div>
+        <a class="pub-doi" href="https://doi.org/10.55525/tjst.1142626" target="_blank">↗ doi.org/10.55525/tjst.1142626</a>
+      </div>
+    </div>
+
+    <!-- CONFERENCE -->
+    <div class="pub-item" data-type="conference">
+      <div><div class="pub-year-badge">2026</div></div>
+      <div>
+        <div class="pub-type conference">Conference Paper</div>
+        <div class="pub-title">Rule Extraction and Interaction-Aware Explainability for AI-Driven Malware Detection</div>
+        <div class="pub-authors">Anthony, P., Galadima, K. R., Adams, Z., Onoja, M., Arp, D., Homola, M., Balogh, Š.</div>
+        <div class="pub-venue">RuleML+RR 2025. Lecture Notes in Computer Science, vol 16144. Springer, Cham.</div>
+        <a class="pub-doi" href="https://doi.org/10.1007/978-3-032-08887-1_9" target="_blank">↗ doi.org/10.1007/978-3-032-08887-1_9</a>
+      </div>
+    </div>
+
+    <div class="pub-item" data-type="conference">
+      <div><div class="pub-year-badge">2026</div></div>
+      <div>
+        <div class="pub-type conference">Conference Paper</div>
+        <div class="pub-title">Evaluating the Trustworthiness of LEMNA versus LIME and SHAP in Explainable Malware Detection</div>
+        <div class="pub-authors">Galadima, K., Anthony, P., Ploszek, R., Balogh, Š., Zajac, P. and Homola, M.</div>
+        <div class="pub-venue">18th International Conference on Agents and Artificial Intelligence (ICAART), Vol. 4, pp. 3353–3364. SciTePress.</div>
+        <a class="pub-doi" href="https://doi.org/10.5220/0014429400004052" target="_blank">↗ doi.org/10.5220/0014429400004052</a>
+      </div>
+    </div>
+
+    <div class="pub-item" data-type="conference">
+      <div><div class="pub-year-badge">2024</div></div>
+      <div>
+        <div class="pub-type conference">Conference Paper</div>
+        <div class="pub-title">Learning Explainable Malware Characterization Using Knowledge Base Embedding</div>
+        <div class="pub-authors">Trizna, D., Anthony, P., Homola, M., Adams, Z. and Balogh, Š.</div>
+        <div class="pub-venue">2024 IEEE 5th International Conference on Electro-Computing Technologies for Humanity (NIGERCON), pp. 1–7</div>
+        <a class="pub-doi" href="https://doi.org/10.1109/NIGERCON62786.2024.10927262" target="_blank">↗ doi.org/10.1109/NIGERCON62786.2024.10927262</a>
+      </div>
+    </div>
+
+    <div class="pub-item" data-type="conference">
+      <div><div class="pub-year-badge">2021</div></div>
+      <div>
+        <div class="pub-type conference">Conference Paper</div>
+        <div class="pub-title">A Review of Face Anti-spoofing Methods for Face Recognition Systems</div>
+        <div class="pub-authors">Anthony, P., Ay, B. and Aydin, G.</div>
+        <div class="pub-venue">2021 International Conference on INnovations in Intelligent SysTems and Applications (INISTA), pp. 1–9</div>
+        <a class="pub-doi" href="https://doi.org/10.1109/INISTA52262.2021.9548404" target="_blank">↗ doi.org/10.1109/INISTA52262.2021.9548404</a>
+      </div>
+    </div>
+
+    <!-- WORKSHOP -->
+    <div class="pub-item" data-type="workshop">
+      <div><div class="pub-year-badge">2025</div></div>
+      <div>
+        <div class="pub-type workshop">Workshop Paper</div>
+        <div class="pub-title">A note on methods for explainable malware analysis</div>
+        <div class="pub-authors">Homola, M., Anthony, P., Bečková, I., Kľuka, J., Mojžiš, J., Švec, P., Balogh, Š., et al.</div>
+        <div class="pub-venue">Proceedings of the Joint Ontology Workshops (JOWO), Episode XI. CEUR Workshop Proceedings.</div>
+        <a class="pub-doi" href="https://ceur-ws.org/Vol-3841/" target="_blank">↗ ceur-ws.org/Vol-3841/</a>
+      </div>
+    </div>
+
+    <div class="pub-item" data-type="workshop">
+      <div><div class="pub-year-badge">2025</div></div>
+      <div>
+        <div class="pub-type workshop">Workshop Paper</div>
+        <div class="pub-title">X-MalNet: A Novel Multi-Level eXplainability Framework for Malware Detection Using Matrix Product States (MPS) Tensor Networks</div>
+        <div class="pub-authors">Anthony, P., Wilson, P., and Adam, Z.</div>
+        <div class="pub-venue">4th Workshop on Application of Knowledge Methods in Information Security (AKMIS 2025), Smolenice, Slovakia, p. 51</div>
+        <a class="pub-doi" href="https://ui.sav.sk/home/AKMIS/Final_so_vsetkym.pdf" target="_blank">↗ AKMIS 2025 Proceedings</a>
+      </div>
+    </div>
+
+    <div class="pub-item" data-type="workshop">
+      <div><div class="pub-year-badge">2025</div></div>
+      <div>
+        <div class="pub-type workshop">Workshop Paper</div>
+        <div class="pub-title">Explainable Malware Detection via Relational Graph Neural Networks with Bidirectional Relations</div>
+        <div class="pub-authors">Onoja, M., Adams, Z., Anthony, P., &amp; Homola, M.</div>
+        <div class="pub-venue">4th Workshop on Application of Knowledge Methods in Information Security (AKMIS 2025), Smolenice, Slovakia, p. 17</div>
+      </div>
+    </div>
+
+    <div class="pub-item" data-type="workshop">
+      <div><div class="pub-year-badge">2024</div></div>
+      <div>
+        <div class="pub-type workshop">Workshop Paper</div>
+        <div class="pub-title">Logically explainable malware detection</div>
+        <div class="pub-authors">Anthony, P., Giannini, F., Diligenti, M., Gori, M., Homola, M., Balogh, Š., &amp; Mojžiš, J.</div>
+        <div class="pub-venue">KDD Workshop on Human-Interpretable AI 2024, Vol. 3841, pp. 31–42. CEUR-WS.org.</div>
+        <a class="pub-doi" href="https://ceur-ws.org/Vol-3841/paper4.pdf" target="_blank">↗ ceur-ws.org/Vol-3841/paper4.pdf</a>
+      </div>
+    </div>
+
+    <div class="pub-item" data-type="workshop">
+      <div><div class="pub-year-badge">2024</div></div>
+      <div>
+        <div class="pub-type workshop">Workshop Paper</div>
+        <div class="pub-title">Explainable Malware Detection with Tailored Logic Explained Networks</div>
+        <div class="pub-authors">Anthony, P., Giannini, F., Diligenti, M., Homola, M., Gori, M., Balogh, Š., and Mojžiš, J.</div>
+        <div class="pub-venue">ECML PKDD 2024 International Workshops, Vilnius, Lithuania. [In press]</div>
+        <a class="pub-doi" href="https://arxiv.org/abs/2405.03009" target="_blank">↗ arXiv:2405.03009</a>
+      </div>
+    </div>
+
+    <!-- UNDER REVIEW -->
+    <div class="pub-item" data-type="review">
+      <div><div class="pub-year-badge" style="background:rgba(192,57,43,0.1);color:#c0392b;">2026</div></div>
+      <div>
+        <div class="pub-type review">Under Review</div>
+        <div class="pub-title">PaTEx: Decision-aware partitioning for tree-structured explanations in neural malware classification</div>
+        <div class="pub-authors">Anthony, P., Galadima, K. R., Homola, M., &amp; Balogh, Š.</div>
+        <div class="pub-venue">Submitted to KES 2026 (30th International Conference on Knowledge-Based and Intelligent Information &amp; Engineering Systems)</div>
+      </div>
+    </div>
+
+    <div class="pub-item" data-type="review">
+      <div><div class="pub-year-badge" style="background:rgba(192,57,43,0.1);color:#c0392b;">2025</div></div>
+      <div>
+        <div class="pub-type review">Under Review</div>
+        <div class="pub-title">Semantic data representation for explainable Windows malware detection models</div>
+        <div class="pub-authors">Švec, P., Balogh, Š., Homola, M., Kľuka, J., Bisták, T., &amp; Anthony, P.</div>
+        <div class="pub-venue">Submitted to Journal of Computer Virology and Hacking Techniques</div>
+        <a class="pub-doi" href="https://doi.org/10.48550/arXiv.2403.11669" target="_blank">↗ arXiv:2403.11669</a>
+      </div>
+    </div>
+
+    <div class="pub-item" data-type="review">
+      <div><div class="pub-year-badge" style="background:rgba(192,57,43,0.1);color:#c0392b;">2026</div></div>
+      <div>
+        <div class="pub-type review">Under Review</div>
+        <div class="pub-title">Dynamic Features for Robust Malware Detection: A Systematic Review, Taxonomy, and Practical Analysis Framework</div>
+        <div class="pub-authors">Onoja, M., Anthony, P., Adams, Z., Galadima, K. R., Homola, M., et al.</div>
+        <div class="pub-venue">Submitted to Computers and Electronics Engineering</div>
+        <a class="pub-doi" href="http://dx.doi.org/10.2139/ssrn.6202682" target="_blank">↗ SSRN Preprint</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="section-label">Recognition</div>
+  <h2 class="section-title">Awards & Grants</h2>
+  <div class="awards-grid">
+
+    <div class="award-card">
+      <div class="award-amount">Scholarship</div>
+      <div class="award-name">Austria–Slovakia Action Scholarship</div>
+      <div class="award-source">Aktion Österreich–Slowakei · 2025</div>
+      <div class="award-desc">Prestigious bilateral mobility scholarship for a 6-month research stay at TU Wien's Privacy &amp; Security Group. Funded advanced research in privacy, security, and explainable AI.</div>
+    </div>
+
+    <div class="award-card">
+      <div class="award-amount">€6,000</div>
+      <div class="award-name">Excellent Grant of Comenius University (GUKE)</div>
+      <div class="award-source">Comenius University Bratislava · 2024</div>
+      <div class="award-desc">Competitive PhD-level internal research grant supporting early-stage doctoral research as part of Comenius University's Excellent Grants programme (March–December 2024).</div>
+    </div>
+
+    <div class="award-card">
+      <div class="award-amount">€7,710</div>
+      <div class="award-name">TAILOR Collaboration Exchange Fund</div>
+      <div class="award-source">EU Network of Excellence on Trustworthy AI · 2023</div>
+      <div class="award-desc">Competitive European mobility grant supporting a 3-month research stay at SAILAB, University of Siena, within the TAILOR Network. Focused on trustworthy and explainable AI.</div>
+    </div>
+
+    <div class="award-card">
+      <div class="award-amount">€1,000</div>
+      <div class="award-name">Comenius University Internal Research Grant</div>
+      <div class="award-source">Comenius University Bratislava · 2023–2024</div>
+      <div class="award-desc">Institutional research grant supporting early-stage research and publication development (March 2023 – December 2024).</div>
+    </div>
+
+    <div class="award-card">
+      <div class="award-amount">Scholarship</div>
+      <div class="award-name">NITDA Postgraduate Scholarship</div>
+      <div class="award-source">Nigeria Federal Ministry · 2018/2019</div>
+      <div class="award-desc">National Information Technology Development Agency postgraduate scholarship award for MSc studies at Firat University, Turkey.</div>
+    </div>
+
+    <div class="award-card">
+      <div class="award-amount">Winner</div>
+      <div class="award-name">Youth Enterprise with Innovation in Nigeria</div>
+      <div class="award-source">Nigeria Federal Ministry of Finance · March 2018</div>
+      <div class="award-desc">Master Class Winner of the Youth Enterprise with Innovation in Nigeria (YouWiN!) programme.</div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Get in Touch</div>
+  <h2 class="section-title">Contact</h2>
+  <div class="contact-grid">
+    <div>
+      <p class="contact-intro">I'm open to research collaborations, speaking invitations, and discussions on explainable AI, cybersecurity, and interpretable machine learning. Feel free to reach out.</p>
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+        </div>
+        <div>
+          <div class="contact-label">Personal Email</div>
+          <div class="contact-value"><a href="mailto:pettony1@gmail.com">pettony1@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+        </div>
+        <div>
+          <div class="contact-label">University Email</div>
+          <div class="contact-value"><a href="mailto:peter.anthony@fmph.uniba.sk">peter.anthony@fmph.uniba.sk</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.61 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div>
+          <div class="contact-label">Mobile</div>
+          <div class="contact-value">+421 917 074 033</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="info-block" style="margin-bottom:1rem;">
+        <div class="info-block-label">Supervisor</div>
+        <div class="info-block-value">
+          <strong>Assoc. Prof. Martin Homola</strong><br>
+          Faculty of Mathematics, Physics &amp; Informatics<br>
+          Comenius University Bratislava<br>
+          <a href="mailto:martin.homola@fmph.uniba.sk">martin.homola@fmph.uniba.sk</a>
+        </div>
+      </div>
+      <div class="info-block">
+        <div class="info-block-label">Departmental PhD Advisor</div>
+        <div class="info-block-value">
+          <strong>Assoc. Prof. Zuzana Černeková</strong><br>
+          Faculty of Mathematics, Physics &amp; Informatics<br>
+          Comenius University Bratislava<br>
+          <a href="mailto:zuzana.cernekova@fmph.uniba.sk">zuzana.cernekova@fmph.uniba.sk</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Peter Anthony · PhD Researcher, Explainable AI · Comenius University Bratislava
+</footer>
+
+<script>
+function filterPubs(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.pub-item').forEach(item => {
+    if (type === 'all' || item.dataset.type === type) {
+      item.classList.remove('hidden');
+      item.style.display = '';
+    } else {
+      item.style.display = 'none';
+    }
+  });
+}
+</script>
+
+</body>
+</html>
